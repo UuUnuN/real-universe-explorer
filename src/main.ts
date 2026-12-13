@@ -174,7 +174,7 @@ const main = async () => {
   if (innerWidth < 740) right(false)
   function thumb(o: Obj) {
     return o.map
-      ? '<b class="thumb t' + o.id + '" style="background-image:url(/maps/' + o.map + '.jpg)"></b>'
+      ? '<b class="thumb t' + o.id + '" style="background-image:url(' + import.meta.env.BASE_URL + 'maps/' + o.map + '.jpg)"></b>'
       : icon(o.t === '恒星' ? Sun : o.t.includes('星系') ? Galaxy : o.t.includes('行星') ? Globe2 : Stars, 17)
   }
   const list = (os: Obj[], detail = false) =>
@@ -390,7 +390,7 @@ const main = async () => {
  <p>所有图像、光晕、星盘和颜色均为可视化。仅目录数据用于真实天体的位置或方向。星点有最小可见尺寸。点击数据来源查看出处。</p>
  <p>${Object.entries(manifest.counts)
    .map(([k, n]) => k + ' ' + n)
-   .join('　')}</p><a href="/credits.txt" target="_blank">数据与软件署名 ↗</a></div>`,
+   .join('　')}</p><a href="${import.meta.env.BASE_URL}credits.txt" target="_blank">数据与软件署名 ↗</a></div>`,
       'help',
     ),
   )

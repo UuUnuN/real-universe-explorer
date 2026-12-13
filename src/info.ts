@@ -137,7 +137,7 @@ export function info(s: Space, o: Obj, tab: number) {
       (o.map
         ? '贴图合成 · Solar System Scope，CC BY 4.0。云图与灯光为示意。'
         : '视觉模型为模拟示意。未知半径采用导航图标尺度。结构种子 ' + hash(o.id)) +
-      '</p><p>未单列出处的字段沿用主目录。空值表示本数据包无记录。</p><a href="/credits.txt" target="_blank">数据、材质与软件署名 ↗</a></div>'
+      '</p><p>未单列出处的字段沿用主目录。空值表示本数据包无记录。</p><a href="' + import.meta.env.BASE_URL + 'credits.txt" target="_blank">数据、材质与软件署名 ↗</a></div>'
     )
   }
   if (tab === 1) {

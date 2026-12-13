@@ -4,7 +4,7 @@ const loader = new T.TextureLoader(),
   maps = new Map<string, T.Texture>()
 export function texture(name: string) {
   if (!maps.has(name)) {
-    const t = loader.load('/maps/' + name + (name === 'ring' ? '.png' : '.jpg'))
+    const t = loader.load(import.meta.env.BASE_URL + 'maps/' + name + (name === 'ring' ? '.png' : '.jpg'))
     t.wrapS = T.RepeatWrapping
     t.anisotropy = 4
     maps.set(name, t)

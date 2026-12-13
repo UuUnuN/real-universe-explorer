@@ -2,6 +2,8 @@
 
 基于 HTML5、TypeScript、Three.js、WebGL2 和 Node.js 的中文三维天文探索软件。随包提供可直接运行的生产构建、真实目录子集、离线星历、源码及自动测试。用于教学、探索和可视化。轨道外推、画面与测量结果不适合航天导航或精密观测规划。
 
+在线版本：<https://uuunun.github.io/real-universe-explorer/>（静态托管，目录搜索与瓦片服务不可用，其余功能同本地构建）。
+
 ## 快速运行
 
 需要 Node.js 24 和支持 WebGL2 的现代浏览器。先解压压缩包，Windows 双击 `start.cmd`。也可以在项目目录运行以下命令。
