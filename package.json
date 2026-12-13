@@ -1,0 +1,33 @@
+{
+  "name": "realuniverse",
+  "version": "1.0.0",
+  "description": "Real Universe Explorer · 寰宇探索者",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server.mjs",
+    "dev": "vite",
+    "browser": "node tests/browser.mjs",
+    "import": "node scripts/import.mjs",
+    "db": "node scripts/postgis.mjs",
+    "service": "node tests/service.mjs",
+    "horizons": "node scripts/horizons.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "astronomy-engine": "^2.1.19",
+    "lucide": "^1.91.0",
+    "pg": "^8.23.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "csv-parse": "^7.0.3",
+    "playwright": "^1.66.0",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  }
+}

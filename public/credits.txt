@@ -1,0 +1,171 @@
+Real Universe Explorer · 寰宇探索者
+数据版本与每个下载文件的来源、时间和 SHA-256 请查阅 /data/manifest.json。
+部分目录会收录同一对象。本工具不为不同测量结果指定唯一真值。仅供探索和教学。
+
+I · Solar System
+NASA/JPL Solar System Dynamics
+Horizons geometric state vectors (ICRF, Sun center, AU/day, 2025-01-01 to 2030-01-01 TDB).
+https://ssd.jpl.nasa.gov/horizons/  ·  /data/horizons.json contains queries and time of retrieval.
+Planetary physical parameters / satellite physical parameters and mean elements
+https://ssd.jpl.nasa.gov/planets/phys_par.html
+https://ssd.jpl.nasa.gov/sats/phys_par/
+https://ssd.jpl.nasa.gov/sats/elem/
+Small-Body Database API v1.3 · epoch, orbit_id and SPK identifier in /data/small.json
+https://ssd-api.jpl.nasa.gov/doc/sbdb.html
+IAU 2015 Resolution B3 nominal solar units
+https://www.iau.org/static/resolutions/IAU2015_English.pdf
+NASA Earth facts and atmosphere
+https://science.nasa.gov/earth/facts/
+https://www.nasa.gov/aeronautics/aeronautics-stem/bga/air-properties-definitions/
+Astronomy Engine · Don Cross · https://github.com/cosinekitty/astronomy
+Time conversion, orientation, fallback ephemerides and eclipse predictions.
+
+II · Stellar & extragalactic data
+HYG Database v4.1, David Nash / Astronexus, https://github.com/astronexus/HYG-Database
+OpenNGC and addendum, Mattia Verga et al., https://github.com/mattiaverga/OpenNGC
+Changes: selected columns, renaming, unit conversion, Chinese display labels, angular parsing, distance flags, model distances, spatial partition and index. These adapted catalog data remain under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+ESA Gaia DR3. This work uses data from the European Space Agency Gaia mission, processed by the Gaia Data Processing and Analysis Consortium (DPAC). DPAC funding is provided by national institutions, in particular participants in the Gaia Multilateral Agreement.
+Gaia Collaboration, Prusti et al. 2016, A&A 595 A1. Gaia Collaboration, Vallenari et al. 2023, A&A 674 A1. Astrometry: Lindegren et al. 2021, A&A 649 A2.
+https://www.cosmos.esa.int/gaia  https://www.cosmos.esa.int/web/gaia/dpac/consortium
+https://gea.esac.esa.int/archive/documentation/GDR3/Miscellaneous/sec_credit_and_citation_instructions/
+
+NASA Exoplanet Archive · Planetary Systems Composite Parameters (PSCompPars), DOI 10.26133/NEA13
+This project uses the NASA Exoplanet Archive, operated by Caltech under contract to NASA as part of the Exoplanet Exploration Program. See per-field references and flags in each record. Composite fields include calculated values, mass-radius estimates and minimum masses.
+https://exoplanetarchive.ipac.caltech.edu/
+https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html
+
+Messier distances from NASA Hubble catalog (M1, 13, 31, 33, 42, 45, 51, 57, 87)
+https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/
+M57 uses NASA Hubble 1998 approximate distance https://science.nasa.gov/asset/hubble/the-ring-nebula-m57/
+Approximate Milky Way center distance: ESO https://cdn3.eso.org/public/images/eso0226a/
+The illustrated Milky Way disk radius of 50,000 ly is a visual convention.
+
+SDSS DR16Q, Lyke et al. 2020 ApJS 250 8. A subset from VizieR VII/289/dr16q, Centre de Données astronomiques de Strasbourg, France. VizieR description: Ochsenbein et al. 2000, A&AS 143, 23.
+https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=VII/289
+SDSS-IV was supported by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science and the participating institutions, with computational resources from the Center for High Performance Computing at the University of Utah. Managed by the Astrophysical Research Consortium.
+Full acknowledgments and participating institutions https://www.sdss4.org/collaboration/credits/
+Review survey terms before commercial redistribution or publication.
+Redshift distance model inspired by Planck Collaboration VI 2018 results, A&A 641 A6, flat ΛCDM, H0 67.4 km/s/Mpc, Ωm 0.315. No radiation or peculiar velocity correction.
+
+III · Visuals
+Solar System Scope · https://www.solarsystemscope.com/textures/
+Textures by Solar System Scope, distributed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+2k Sun, planets, Moon, clouds, night illumination, Saturn ring and Milky Way sky. Shaded, composited and tinted for interactive display. These are illustrative maps, not live imagery.
+Galaxies, nebulae, star surfaces, accretion disk and objects marked SIM are procedural illustrations.
+
+Bundled library license texts follow.
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+MIT License
+
+Copyright (c) 2010 - 2021 Brian Carlson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+/**
+    @preserve
+
+    Astronomy library for JavaScript (browser and Node.js).
+    https://github.com/cosinekitty/astronomy
+
+    MIT License
+
+    Copyright (c) 2019-2023 Don Cross <cosinekitty@gmail.com>
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+*/
