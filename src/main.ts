@@ -1,5 +1,7 @@
+import { music } from './music'
 import './style.css'
 import {
+  Music,
   createElement,
   Search,
   ChevronRight,
@@ -98,7 +100,8 @@ const btn = (id: string, i: any, title: string, text = '', cls = '') =>
   text +
   '</button>'
 const action = (id: string, f: () => void) => ($(id).onclick = f)
-const utc = (ms: number) => new Date(ms).toISOString().slice(0, 19).replace('T', ' ')
+const utc = (ms: number) =>
+  new Date(ms).toISOString().slice(0, 19).replace('T', ' ')
 const main = async () => {
   const manifest = await get('manifest')
   const [small, known, table] = await Promise.all([
@@ -108,7 +111,11 @@ const main = async () => {
   ])
   if (table) setTable(table)
   for (const o of small) {
-    const map: any = { 妊神星: [715, null], 鸟神星: [714, 7], 阋神星: [1200, 50] }
+    const map: any = {
+      妊神星: [715, null],
+      鸟神星: [714, 7],
+      阋神星: [1200, 50],
+    }
     if (map[o.n]) {
       ;[o.r, o.err.r] = map[o.n]
       o.ref = '半径 · JPL Planetary Physical Parameters'
@@ -139,9 +146,9 @@ const main = async () => {
  <div>寰宇探索者<small>REAL UNIVERSE</small></div></div>
  <div class="searchbar">${icon(Search, 18)}<input id="q" autocomplete="off" placeholder="搜索天体名称、编号或坐标" aria-label="搜索天体"><kbd>/</kbd>${btn('filters', SlidersHorizontal, '高级筛选')}</div>
  <div id="location"></div>
- <div class="tools">${btn('maps', MapIcon, '宇宙地图', '地图')}${btn('measure', Ruler, '测量工具', '测量')}<i></i>${btn('settings', Settings2, '显示设置')}${btn('help', HelpCircle, '使用帮助')}${btn('full', Maximize, '全屏')}</div>
+ <div class="tools">${btn('music', Music, '背景音乐 · M')}${btn('maps', MapIcon, '宇宙地图', '地图')}${btn('measure', Ruler, '测量工具', '测量')}<i></i>${btn('settings', Settings2, '显示设置')}${btn('help', HelpCircle, '使用帮助')}${btn('full', Maximize, '全屏')}</div>
  </header>
- <aside id="left" class="glass"><div class="bar"><strong>${icon(Orbit, 19)}宇宙导航</strong>${btn('fold', PanelLeft, '收起导航')}</div><nav id="tabs"></nav><section id="nav"></section></aside>
+ <div class="glass" id="musicPanel" hidden></div><aside id="left" class="glass"><div class="bar"><strong>${icon(Orbit, 19)}宇宙导航</strong>${btn('fold', PanelLeft, '收起导航')}</div><nav id="tabs"></nav><section id="nav"></section></aside>
  <div class="restore" id="openleft" hidden>${btn('reopen', PanelLeft, '宇宙导航')}</div>
  <aside id="right" class="glass"></aside><div class="restore" id="openright" hidden>${btn('detail', PanelRight, '天体信息')}</div>
  <div id="hint"></div><div id="reticle" hidden>＋</div><div id="hud"><span></span><div id="coords"></div></div>
@@ -157,6 +164,7 @@ const main = async () => {
  <div id="modal" hidden><article class="glass"><div class="bar"><strong id="title"></strong>${btn('close', X, '关闭')}</div><section id="body"></section></article></div>
  <div id="toast" hidden></div>`
   $('loading').remove()
+  music($('musicPanel'), $('music'), toast)
   const left = (show: boolean) => {
     $('left').hidden = !show
     $('openleft').hidden = show
@@ -174,8 +182,23 @@ const main = async () => {
   if (innerWidth < 740) right(false)
   function thumb(o: Obj) {
     return o.map
-      ? '<b class="thumb t' + o.id + '" style="background-image:url(' + import.meta.env.BASE_URL + 'maps/' + o.map + '.jpg)"></b>'
-      : icon(o.t === '恒星' ? Sun : o.t.includes('星系') ? Galaxy : o.t.includes('行星') ? Globe2 : Stars, 17)
+      ? '<b class="thumb t' +
+          o.id +
+          '" style="background-image:url(' +
+          import.meta.env.BASE_URL +
+          'maps/' +
+          o.map +
+          '.jpg)"></b>'
+      : icon(
+          o.t === '恒星'
+            ? Sun
+            : o.t.includes('星系')
+              ? Galaxy
+              : o.t.includes('行星')
+                ? Globe2
+                : Stars,
+          17,
+        )
   }
   const list = (os: Obj[], detail = false) =>
     os
@@ -202,7 +225,9 @@ const main = async () => {
       )
       .join('')
   function bind(parent: HTMLElement, os: Obj[], f: (o: Obj) => void) {
-    parent.querySelectorAll<HTMLElement>('[data-i]').forEach((e) => (e.onclick = () => f(os[+e.dataset.i!])))
+    parent
+      .querySelectorAll<HTMLElement>('[data-i]')
+      .forEach((e) => (e.onclick = () => f(os[+e.dataset.i!])))
   }
   function navigation() {
     $('tabs').innerHTML = [
@@ -210,7 +235,9 @@ const main = async () => {
       ['收藏', Star],
       ['历史', History],
     ]
-      .map(([l, i], j) => btn('tab' + j, i, l as string, l as string, navTab === j ? 'on' : ''))
+      .map(([l, i], j) =>
+        btn('tab' + j, i, l as string, l as string, navTab === j ? 'on' : ''),
+      )
       .join('')
     ;[0, 1, 2].forEach((j) =>
       action('tab' + j, () => {
@@ -225,15 +252,25 @@ const main = async () => {
       return
     }
     const groups: [string, any, Obj[]][] = [
-      ['太阳系', Orbit, [...solar.slice(0, 4), solar[10], ...solar.slice(4, 10)]],
+      [
+        '太阳系',
+        Orbit,
+        [...solar.slice(0, 4), solar[10], ...solar.slice(4, 10)],
+      ],
       ['卫星与小天体', Route, solar.slice(11)],
       [
         '邻近与亮恒星',
         Stars,
-        known.filter((o: Obj) => o.src === 'HYG').sort((a: Obj, b: Obj) => a.pc - b.pc),
+        known
+          .filter((o: Obj) => o.src === 'HYG')
+          .sort((a: Obj, b: Obj) => a.pc - b.pc),
       ],
       ['系外行星', Globe2, known.filter((o: Obj) => o.host)],
-      ['银河系与深空', Galaxy, [mw, ...known.filter((o: Obj) => o.src === 'NGC')]],
+      [
+        '银河系与深空',
+        Galaxy,
+        [mw, ...known.filter((o: Obj) => o.src === 'NGC')],
+      ],
       ['程序化模拟', Layers, sims],
     ]
     $('nav').innerHTML = groups
@@ -284,7 +321,8 @@ const main = async () => {
     action('uninfo', () => right(false))
     action('goto', () => choose(o, true))
     action('lock', () => {
-      if (!isFinite(pos(o, space.ms).x)) return toast('没有可靠距离，仅允许定位天球方向')
+      if (!isFinite(pos(o, space.ms).x))
+        return toast('没有可靠距离，仅允许定位天球方向')
       if (lock) space.free()
       else {
         space.anchor = o
@@ -300,6 +338,12 @@ const main = async () => {
     )
   }
   function choose(o: Obj, fly: boolean) {
+    if (o.chunk) {
+      get(o.chunk)
+        .then((rows) => choose(rows[o.slot], fly))
+        .catch(() => toast('此区域未缓存'))
+      return
+    }
     close()
     if (measure) {
       comparison = o
@@ -359,14 +403,17 @@ const main = async () => {
   })
   action('full', async () => {
     try {
-      if (!document.fullscreenElement) await document.documentElement.requestFullscreen()
+      if (!document.fullscreenElement)
+        await document.documentElement.requestFullscreen()
       else await document.exitFullscreen()
     } catch {
       toast('当前浏览器限制全屏，请使用 F11')
     }
   })
   document.onfullscreenchange = () =>
-    ($('full').innerHTML = icon(document.fullscreenElement ? Minimize : Maximize))
+    ($('full').innerHTML = icon(
+      document.fullscreenElement ? Minimize : Maximize,
+    ))
   action('help', () =>
     modal(
       '操作指南',
@@ -390,12 +437,15 @@ const main = async () => {
  <p>所有图像、光晕、星盘和颜色均为可视化。仅目录数据用于真实天体的位置或方向。星点有最小可见尺寸。点击数据来源查看出处。</p>
  <p>${Object.entries(manifest.counts)
    .map(([k, n]) => k + ' ' + n)
-   .join('　')}</p><a href="${import.meta.env.BASE_URL}credits.txt" target="_blank">数据与软件署名 ↗</a></div>`,
+   .join(
+     '　',
+   )}</p><a href="${import.meta.env.BASE_URL}credits.txt" target="_blank">数据与软件署名 ↗</a></div>`,
       'help',
     ),
   )
   const speeds = [
-    -31557600, -2592000, -86400, -3600, -60, -1, -0.1, 0, 0.1, 1, 60, 3600, 86400, 2592000, 31557600,
+    -31557600, -2592000, -86400, -3600, -60, -1, -0.1, 0, 0.1, 1, 60, 3600,
+    86400, 2592000, 31557600,
   ]
   const rates = [
     '−1 年',
@@ -422,8 +472,20 @@ const main = async () => {
     $('rate').textContent = rates[speeds.indexOf(r)]
   }
   action('pause', () => rate(space.rate ? 0 : prev))
-  action('ff', () => rate(space.rate <= 0 ? 1 : speeds[Math.min(14, speeds.indexOf(space.rate) + 1)]))
-  action('rev', () => rate(space.rate >= 0 ? -1 : speeds[Math.max(0, speeds.indexOf(space.rate) - 1)]))
+  action('ff', () =>
+    rate(
+      space.rate <= 0
+        ? 1
+        : speeds[Math.min(14, speeds.indexOf(space.rate) + 1)],
+    ),
+  )
+  action('rev', () =>
+    rate(
+      space.rate >= 0
+        ? -1
+        : speeds[Math.max(0, speeds.indexOf(space.rate) - 1)],
+    ),
+  )
   function date(ms: number) {
     if (!isFinite(ms) || ms < Date.UTC(1600, 0) || ms > Date.UTC(2600, 0))
       return toast('日期范围为 1600–2600 年')
@@ -438,7 +500,8 @@ const main = async () => {
   })
   let base = space.ms
   input('timeline').onpointerdown = () => (base = space.ms)
-  input('timeline').oninput = () => date(base + Number(input('timeline').value) * DAY)
+  input('timeline').oninput = () =>
+    date(base + Number(input('timeline').value) * DAY)
   input('timeline').onchange = () => {
     input('timeline').value = '0'
     base = space.ms
@@ -508,7 +571,8 @@ const main = async () => {
       (k) =>
         (input(k).onchange = () => {
           space.settings[k] = input(k).checked
-          if (k === 'sim' && !space.settings.sim && active.src === 'SIM') choose(earth, true)
+          if (k === 'sim' && !space.settings.sim && active.src === 'SIM')
+            choose(earth, true)
         }),
     )
     action('slower', () => speed(0.5))
@@ -623,7 +687,8 @@ const main = async () => {
         return false
       if (
         (p.get('type') && p.get('type') !== o.t) ||
-        (p.get('spec') && !o.spec?.toLowerCase().startsWith(p.get('spec')!.toLowerCase()))
+        (p.get('spec') &&
+          !o.spec?.toLowerCase().startsWith(p.get('spec')!.toLowerCase()))
       )
         return false
       for (const [k] of flds) {
@@ -631,7 +696,8 @@ const main = async () => {
         if (solar.includes(o)) {
           const loc = pos(o, space.ms)
           if (k === 'pc') v = loc.length() / PC
-          if (['ra', 'dec'].includes(k) && loc.length()) v = angles(loc)[k === 'ra' ? 0 : 1]
+          if (['ra', 'dec'].includes(k) && loc.length())
+            v = angles(loc)[k === 'ra' ? 0 : 1]
         }
         if (
           (p.has(k + 'min') && !(v >= +p.get(k + 'min')!)) ||
@@ -656,6 +722,8 @@ const main = async () => {
     let extra: Obj[] = [],
       note = '按名称、目录号或分类查询'
     try {
+      results = os
+      drawResults('正在查询目录…')
       extra = await search(p)
     } catch (e) {
       note = '离线 · 仅本地匹配'
@@ -667,7 +735,8 @@ const main = async () => {
     drawResults(note + ' · 最多 50 条')
   }
   function drawResults(note: string) {
-    $('results').innerHTML = '<p>' + note + '</p>' + (list(results, true) || '<p>没有匹配项目</p>')
+    $('results').innerHTML =
+      '<p>' + note + '</p>' + (list(results, true) || '<p>没有匹配项目</p>')
     bind($('results'), results, (o) => {
       input('q').value = ''
       choose(o, true)
@@ -715,7 +784,8 @@ const main = async () => {
       }
       return
     }
-    if ((e.target as HTMLElement).matches('input,select,textarea') || pane) return
+    if ((e.target as HTMLElement).matches('input,select,textarea') || pane)
+      return
     if (e.code === 'Space') {
       e.preventDefault()
       $('pause').click()
@@ -733,8 +803,13 @@ const main = async () => {
       b = comparison,
       ms = space.ms,
       d = pos(a, ms).distanceTo(pos(b, ms))
-    const format = (x: any, u: string) => (x != null ? fmt(x, 5) + ' ' + u : '未知')
-    const entries = [...new Map([b, ...basic, ...recent, ...saved].map((o) => [o.id, o])).values()]
+    const format = (x: any, u: string) =>
+      x != null ? fmt(x, 5) + ' ' + u : '未知'
+    const entries = [
+      ...new Map(
+        [b, ...basic, ...recent, ...saved].map((o) => [o.id, o]),
+      ).values(),
+    ]
     modal(
       '天文测量',
       `<div class="inline"><b>${esc(a.n)}</b>${icon(ArrowLeftRight)}<select id="compare">${entries.map((o) => '<option>' + esc(o.n) + '</option>').join('')}</select></div>
@@ -748,7 +823,11 @@ const main = async () => {
    [a, b]
      .map((o) => {
        const v = space.eye.distanceTo(pos(o, ms))
-       return o.r && v > o.r ? fmt((2 * Math.asin(o.r / v)) / DEG, 7) + '°' : o.maj ? o.maj + '′' : '未知'
+       return o.r && v > o.r
+         ? fmt((2 * Math.asin(o.r / v)) / DEG, 7) + '°'
+         : o.maj
+           ? o.maj + '′'
+           : '未知'
      })
      .join(' / '),
  )}
@@ -770,7 +849,12 @@ const main = async () => {
     const u: any = { AU, km: 1, ly: LY, pc: PC }
     const calc = () => {
       $('out').innerHTML = Object.keys(u)
-        .map((k) => row(k, fmt((+input('val').value * u[input('units').value]) / u[k], 10)))
+        .map((k) =>
+          row(
+            k,
+            fmt((+input('val').value * u[input('units').value]) / u[k], 10),
+          ),
+        )
         .join('')
     }
     input('val').oninput = calc
@@ -793,7 +877,14 @@ const main = async () => {
       '<div class="rates mapbuttons">' +
         views
           .map(
-            ([v], j) => '<button id="view' + j + '" class="' + (i === j ? 'on' : '') + '">' + v + '</button>',
+            ([v], j) =>
+              '<button id="view' +
+              j +
+              '" class="' +
+              (i === j ? 'on' : '') +
+              '">' +
+              v +
+              '</button>',
           )
           .join('') +
         '</div><canvas id="chart" width="880" height="480"></canvas><p>赤道面投影 · 半径 ' +
@@ -830,7 +921,12 @@ const main = async () => {
     ctx.lineTo(440, 480)
     ctx.stroke()
     const pts: any[] = []
-    function dot(v: ReturnType<typeof pos>, color: string, rr: number, o?: Obj) {
+    function dot(
+      v: ReturnType<typeof pos>,
+      color: string,
+      rr: number,
+      o?: Obj,
+    ) {
       if (!Number.isFinite(v.x) || v.distanceTo(base) > r * 1.02) return
       const x = 440 + ((v.x - base.x) / r) * 230,
         y = 240 + ((v.z - base.z) / r) * 230
@@ -846,21 +942,26 @@ const main = async () => {
         : i === 1
           ? [...space.batches.values()].flatMap((b) => b.rows)
           : [...space.cosmos, mw, solar[0]]
-    for (const o of os) dot(pos(o, space.ms), '#98bce6', i === 0 ? 5 : i < 4 ? 3 : 1.6, o)
+    for (const o of os)
+      dot(pos(o, space.ms), '#98bce6', i === 0 ? 5 : i < 4 ? 3 : 1.6, o)
     dot(pos(active, space.ms), '#ffb269', 9)
     dot(space.eye, '#40e3ff', 5)
     cv.onclick = (e) => {
       let hit = pts.find(
         (p) =>
-          Math.hypot((e.offsetX * 880) / cv.clientWidth - p.x, (e.offsetY * 480) / cv.clientHeight - p.y) <
-          10,
+          Math.hypot(
+            (e.offsetX * 880) / cv.clientWidth - p.x,
+            (e.offsetY * 480) / cv.clientHeight - p.y,
+          ) < 10,
       )
       if (hit) space.selected(hit.o, true)
     }
     $('near').textContent =
       pts.length +
       ' 条已载入记录 · ' +
-      (i > 2 ? '仅显示有距离或红移估算的样本，覆盖不均。' : '按距相机由近到远排列。')
+      (i > 2
+        ? '仅显示有距离或红移估算的样本，覆盖不均。'
+        : '按距相机由近到远排列。')
     const closest = pts
       .sort((a, b) => a.d - b.d)
       .slice(0, 8)
@@ -873,7 +974,11 @@ const main = async () => {
   space.tick = () => {
     const o = space.anchor || active,
       ms = space.ms
-    $('utc').innerHTML = utc(ms).slice(0, 10) + '<span>' + utc(ms).slice(11) + ' <small>UTC</small></span>'
+    $('utc').innerHTML =
+      utc(ms).slice(0, 10) +
+      '<span>' +
+      utc(ms).slice(11) +
+      ' <small>UTC</small></span>'
     const p = pos(o, ms),
       d = space.eye.distanceTo(p),
       [a, b] = angles(space.eye)
@@ -883,7 +988,13 @@ const main = async () => {
       o.r && d >= o.r ? '距表面 ' + dist(d - o.r) : '距中心 ' + dist(d)
     $('location').innerHTML =
       icon(MapPin, 16) +
-      (space.flight ? '飞往' : !space.anchor ? '自由空间' : solar.includes(o) ? '太阳系' : o.t) +
+      (space.flight
+        ? '飞往'
+        : !space.anchor
+          ? '自由空间'
+          : solar.includes(o)
+            ? '太阳系'
+            : o.t) +
       icon(ChevronRight, 13) +
       '<b>' +
       esc(o.n) +
@@ -899,17 +1010,21 @@ const main = async () => {
             : ''
     if (performance.now() - lastUpdate > 550) {
       $('model').textContent =
-        model(active, ms) + (solar.includes(active) && !active.map ? ' · 模拟外观' : '')
+        model(active, ms) +
+        (solar.includes(active) && !active.map ? ' · 模拟外观' : '')
       if (infoTab === 1) $('params').innerHTML = info(space, active, 1)
       lastUpdate = performance.now()
     }
   }
   space.tick()
   if ('serviceWorker' in navigator && import.meta.env.PROD)
-    navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => {})
+    navigator.serviceWorker
+      .register(import.meta.env.BASE_URL + 'sw.js')
+      .catch(() => {})
 }
 main().catch((e) => {
   console.error(e)
   if ($('loading'))
-    $('loading').textContent = '加载失败，请使用本地 HTTP 服务与支持 WebGL2 的浏览器。' + e.message
+    $('loading').textContent =
+      '加载失败，请使用本地 HTTP 服务与支持 WebGL2 的浏览器。' + e.message
 })

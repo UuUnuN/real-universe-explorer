@@ -371,7 +371,16 @@ section,
   border-radius: 100%;
   transform: rotate(-23deg);
   border: 2px solid #d2b58a;
-  clip-path: polygon(0 0, 19% 0, 19% 42%, 82% 42%, 82% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    19% 0,
+    19% 42%,
+    82% 42%,
+    82% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
 }
 .group .t301 {
   margin-left: 16px;
@@ -583,8 +592,10 @@ footer.glass {
   cursor: pointer;
   outline: none;
   background:
-    repeating-linear-gradient(90deg, #64809c 0 1px, transparent 1px 10%) center/100% 16px no-repeat,
-    repeating-linear-gradient(90deg, #3e5772 0 1px, transparent 1px 2%) center/100% 8px no-repeat;
+    repeating-linear-gradient(90deg, #64809c 0 1px, transparent 1px 10%)
+      center/100% 16px no-repeat,
+    repeating-linear-gradient(90deg, #3e5772 0 1px, transparent 1px 2%)
+      center/100% 8px no-repeat;
 }
 .ruler input::-webkit-slider-thumb {
   appearance: none;
@@ -998,4 +1009,41 @@ h3 {
   #coords {
     display: none;
   }
+}
+#music.playing {
+  color: var(--a);
+  background: var(--blue);
+}
+#musicPanel {
+  position: fixed;
+  z-index: 12;
+  right: var(--gap);
+  top: var(--top);
+  width: 255px;
+  padding: 14px;
+  background: #0d1929fa;
+}
+#musicPanel div,
+#musicPanel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#musicPlay {
+  color: var(--a);
+}
+#musicPanel .piece {
+  width: 100%;
+  justify-content: start;
+  margin: 5px 0;
+}
+#musicPanel label {
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 15px;
+}
+#musicLevel {
+  accent-color: var(--a);
+  width: 130px;
 }
